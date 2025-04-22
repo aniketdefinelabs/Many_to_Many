@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Article</title>
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #4361ee;
+      --primary-hover: #3a56d4;
+      --text-color: #2b2d42;
+      --light-gray: #f8f9fa;
+      --border-color: #e9ecef;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      color: var(--text-color);
+    }
+
+    .form-container {
+      background-color: white;
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      width: 100%;
+      max-width: 560px;
+      transition: transform 0.3s ease;
+    }
+
+    .form-container:hover {
+      transform: translateY(-2px);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-weight: 600;
+      color: var(--text-color);
+      font-size: 1.8rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--text-color);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      background-color: var(--light-gray);
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 0.85rem;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      margin-top: 0.5rem;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .submit-btn:disabled {
+      background-color: #adb5bd;
+      cursor: not-allowed;
+    }
+
+    /* Enhanced Select2 styling */
+    .select2-container--default .select2-selection--multiple {
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      min-height: 44px;
+      background-color: var(--light-gray);
+      padding: 0.25rem;
+    }
+
+    .select2-container--default.select2-container--focus .select2-selection--multiple {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice {
+      background-color: var(--primary-color);
+      border: none;
+      border-radius: 6px;
+      color: white;
+      padding: 0 8px;
+      margin-right: 6px;
+      margin-top: 6px;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+      color: white;
+      margin-right: 4px;
+    }
+
+    .select2-container--default .select2-results__option--highlighted[aria-selected] {
+      background-color: var(--primary-color);
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h1>Create New Article</h1>
+
+    <%= form_with scope: :article, url: "/article/create/#{session[:user_id]}", local: true, method: :post, data: { turbo: true } do |f| %>
+      <div class="form-group">
+        <%= f.label :title, "Article Title" %>
+        <%= f.text_field :title, placeholder: "Enter your article title" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :description, "Description" %>
+        <%= f.text_field :description, placeholder: "Enter article description" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :category_ids, "Categories" %>
+        <%= f.collection_select :category_ids, Category.all, :id, :name, {}, { multiple: true, class: "categories-select" } %>
+      </div>
+
+      <%= f.submit "Publish Article", class: "submit-btn", disable_with: "Publishing..." %>
+    <% end %>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+  <script>
+    $(document).ready(function() {
+      $('.categories-select').select2({
+        placeholder: "Select categories",
+        allowClear: true,
+        width: '100%'
+      });
+    });
+  </script>
+</body>
+</html>

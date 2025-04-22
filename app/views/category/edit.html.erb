@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Category</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .form-container {
+      background-color: #ffffff;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 24px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #555;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      background-color: #fafafa;
+    }
+
+    select[multiple] {
+      height: auto;
+    }
+
+    input[type="submit"] {
+      background-color: #28a745;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 100%;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #218838;
+    }
+
+    input[type="submit"]:disabled {
+      background-color: #999;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h1>Edit Category</h1>
+
+    <%= form_with model: @category, url: "/category/update/#{@category.id}", local: true, method: :patch, data: { turbo: true } do |f| %>
+      <div>
+        <%= f.label :name, "Category Name" %>
+        <%= f.text_field :name, value: @category.name %>
+      </div>
+
+      <div>
+        <%= f.label :article_ids, "Select Articles" %>
+        <%= f.collection_select :article_ids, Article.all, :id, :title, { selected: @category.article_ids }, { multiple: true } %>
+      </div>
+
+      <div>
+        <%= f.submit "Update Category", disable_with: "Updating..." %>
+      </div>
+    <% end %>
+  </div>
+</body>
+</html>
